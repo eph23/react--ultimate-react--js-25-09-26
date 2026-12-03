@@ -51,7 +51,7 @@ function TipCalculator() {
     const [myPercentage, setMyPercentage] = useState(0);
     const [friendsPercentage, setFriendsPercentage] = useState(0);
 
-
+    const tip = bill * ((myPercentage + friendsPercentage) / 2 / 100);
 
     function handleSetBill(event) {
         setBill(Number(event.target.value));
