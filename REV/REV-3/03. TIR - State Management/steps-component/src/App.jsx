@@ -20,6 +20,15 @@ function Button({ textColor, bgColor, clickHandler, children }) {
     );
 }
 
+function StepMessage({ step, children }) {
+    return (
+        <div className="message">
+            <h3>Step {step}</h3>
+            {children}
+        </div>
+    );
+}
+
 function App() {
     const [isOpen, setIsOpen] = useState(true);
     const [step, setStep] = useState(1);
@@ -49,10 +58,7 @@ function App() {
                         <div className={step >= 3 ? "active" : ""}>3</div>
                     </div>
 
-                    <div className="message">
-                        <h3>Step: {step}</h3>
-                        <p>{messages[step - 1]}</p>
-                    </div>
+                    <StepMessage step={step}>{messages[step - 1]}</StepMessage>
 
                     <div className="buttons">
                         <Button
