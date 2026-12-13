@@ -8,16 +8,16 @@ function Header() {
     );
 }
 
-function Pizza(props) {
-    if (props.pizzaObj.soldOut) return;
+function Pizza({ pizzaObj }) {
+    if (pizzaObj.soldOut) return;
 
     return (
         <li className="pizza">
-            <img src={props.pizzaObj.photoName} alt="" />
+            <img src={pizzaObj.photoName} alt="" />
             <div>
-                <h3>{props.pizzaObj.name}</h3>
-                <p>{props.pizzaObj.ingredients}</p>
-                <span>{props.pizzaObj.price}</span>
+                <h3>{pizzaObj.name}</h3>
+                <p>{pizzaObj.ingredients}</p>
+                <span>{pizzaObj.price}</span>
             </div>
         </li>
     );
@@ -44,24 +44,23 @@ function Menu() {
     );
 }
 
-function OpenNotice(props) {
+function OpenNotice({ closeHour }) {
     return (
         <div className="order">
             <p>
-                We are open until {props.closeHour}:00. Come visit us or order
-                online
+                We are open until {closeHour}:00. Come visit us or order online
             </p>
             <button className="btn">Order</button>
         </div>
     );
 }
 
-function CloseNotice(props) {
+function CloseNotice({ openHour, closeHour }) {
     return (
         <div className="order">
             <p>
-                We are closed. We are happy to welcome you between{" "}
-                {props.openHour}:00 and {props.closeHour}:00
+                We are closed. We are happy to welcome you between {openHour}:00
+                and {closeHour}:00
             </p>
         </div>
     );
@@ -77,9 +76,9 @@ function Footer() {
     return (
         <footer className="footer">
             {isOpen ? (
-                <OpenNotice openHour={openHour} closeHour={closeHour} />
+                <OpenNotice closeHour={closeHour} />
             ) : (
-                <CloseNotice closeHour={closeHour} openHour={openHour} />
+                <CloseNotice openHour={openHour} closeHour={closeHour} />
             )}
         </footer>
     );
