@@ -44,6 +44,29 @@ function Menu() {
     );
 }
 
+function OpenNotice(props) {
+    return (
+        <div className="order">
+            <p>
+                We are open until {props.closeHour}:00. Come visit us or order
+                online
+            </p>
+            <button className="btn">Order</button>
+        </div>
+    );
+}
+
+function CloseNotice(props) {
+    return (
+        <div className="order">
+            <p>
+                We are closed. We are happy to welcome you between{" "}
+                {props.openHour}:00 and {props.closeHour}:00
+            </p>
+        </div>
+    );
+}
+
 function Footer() {
     const hour = new Date().getHours();
     const openHour = 12;
@@ -54,18 +77,9 @@ function Footer() {
     return (
         <footer className="footer">
             {isOpen ? (
-                <div className="order">
-                    <p>
-                        We are open until {closeHour}:00. Come visit us or order
-                        online
-                    </p>
-                    <button className="btn">Order</button>
-                </div>
+                <OpenNotice openHour={openHour} closeHour={closeHour} />
             ) : (
-                <p>
-                    We are happy to welcome you between {openHour}:00 and{" "}
-                    {closeHour}:00
-                </p>
+                <CloseNotice closeHour={closeHour} openHour={openHour} />
             )}
         </footer>
     );
