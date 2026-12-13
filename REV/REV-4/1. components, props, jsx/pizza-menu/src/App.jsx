@@ -29,12 +29,14 @@ function Menu() {
     return (
         <main className="menu">
             <h2>Our Menu</h2>
-            {numPizzas > 0 && (
+            {numPizzas > 0 ? (
                 <ul className="pizzas">
                     {pizzaData.map((pizza) => (
                         <Pizza key={pizza.name} pizzaObj={pizza} />
                     ))}
                 </ul>
+            ) : (
+                <p>We are still working on our menu. Please comeback later</p>
             )}
         </main>
     );
@@ -49,7 +51,7 @@ function Footer() {
 
     return (
         <footer className="footer">
-            {isOpen && (
+            {isOpen ? (
                 <div className="order">
                     <p>
                         We are open until {closeHour}:00. Come visit us or order
@@ -57,6 +59,11 @@ function Footer() {
                     </p>
                     <button className="btn">Order</button>
                 </div>
+            ) : (
+                <p>
+                    We are happy to welcome you between {openHour}:00 and{" "}
+                    {closeHour}:00
+                </p>
             )}
         </footer>
     );
